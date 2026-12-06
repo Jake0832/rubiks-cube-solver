@@ -20,7 +20,7 @@
 // power 0 a quarter turn, 1 a half turn, 2 a counter-clockwise quarter turn.
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FACES = 'URFDLB';
@@ -796,5 +796,8 @@ function main(): void {
 }
 
 const entryPath = fileURLToPath(import.meta.url);
-const invokedPath = process.argv[1] ? join(process.cwd(), process.argv[1]) : '';
+// resolve() (unlike join()) handles an absolute argv[1] correctly, so the
+// entry point runs whether it is invoked as `node main.ts` or as
+// `node /bot/main.ts`, as the grader does.
+const invokedPath = process.argv[1] ? resolve(process.argv[1]) : '';
 if (invokedPath === entryPath) main();
